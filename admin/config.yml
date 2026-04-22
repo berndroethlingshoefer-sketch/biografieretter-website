@@ -1,1 +1,19 @@
+backend:
+  name: github
+  repo: berndroethlingshoefer-sketch/biografieretter-website
+  branch: main
+  auth_scope: repo
 
+media_folder: "images/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Datum", name: "date", widget: "datetime" }
+      - { label: "Zusammenfassung", name: "summary", widget: "text" }
+      - { label: "Inhalt", name: "body", widget: "markdown" }
